@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gospel Resources — Christian Books, Teachings & Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="website.css">
+<style>
+</style>
+</head>
+<body>
+<!-- MASTHEAD -->
+<header class="masthead">
+<div class="masthead-texture"></div>
+<div class="masthead-glow"></div>
+<div class="admin-bar" id="admin-bar" style="display:none">
+<span class="admin-badge">Admin Mode</span>
+<button class="btn-logout" onclick="logout()">Log Out</button>
+</div>
+<div class="masthead-inner">
+<div class="masthead-left">
+<p>"Thy word is a lamp unto my feet, and a light unto my path."</p>
+</div>
+<div class="masthead-center">
+<div class="edition-rule"><span>Est. Zambia</span></div>
+<div class="site-name">Gospel<em>Resources</em></div>
+<div class="masthead-divider"></div>
+<div class="tagline">Books &nbsp;·&nbsp; Teachings &nbsp;·&nbsp; Community</div>
+</div>
+<div class="masthead-right">
+<div class="masthead-verse">"For the word of God is living<br>and active, sharper than any<br>two-edged sword."<br><br>— Hebrews 4:12</div>
+</div>
+</div>
+</header>
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="navbar-inner">
+<button class="nav-btn active" onclick="showTab('books',this)">Books</button>
+<button class="nav-btn" onclick="showTab('audio',this)">Audio</button>
+<button class="nav-btn" onclick="showTab('video',this)">Video</button>
+<button class="nav-btn" onclick="showTab('devotions',this)">Devotions</button>
+<button class="nav-btn" onclick="showTab('plan',this)">Reading Plan</button>
+<button class="nav-btn" onclick="showTab('testimonies',this)">Testimonies</button>
+<button class="nav-btn" onclick="showTab('blog',this)">Blog</button>
+<button class="nav-btn" onclick="showTab('all',this)">All</button>
+<button class="nav-admin-btn" id="nav-admin-btn" onclick="handleAdminClick()">⚙ Admin</button>
+<div class="nav-search">
+<input type="text" id="search-input" placeholder="Search resources…">
+<button onclick="doSearch()">Search</button>
+</div>
+</div>
+</nav>
+<!-- MAIN -->
+<main class="page">
+<!-- ADMIN PANEL (visible when logged in) -->
+<div id="admin-panel" class="admin-panel hidden">
+<div class="admin-panel-head">
+<h3>Admin Dashboard</h3>
+<span class="admin-tag">Content Manager</span>
+</div>
+<div class="admin-tabs">
+<button class="admin-tab active" onclick="switchAdminTab('book',this)">Upload Book</button>
+<button class="admin-tab" onclick="switchAdminTab('audio',this)">Upload Audio</button>
+<button class="admin-tab" onclick="switchAdminTab('video',this)">Add Video</button>
+</div>
+<!-- BOOK FORM -->
+<div id="atab-book">
+<div class="admin-form-grid">
+<div class="field">
+<label>Book Title *</label>
+<input type="text" id="ab-title" placeholder="e.g. The Pursuit of God">
+</div>
+<div class="field">
+<label>Author *</label>
+<input type="text" id="ab-author" placeholder="e.g. A.W. Tozer">
+</div>
+<div class="field">
+<label>Genre / Category</label>
+<input type="text" id="ab-genre" placeholder="e.g. Devotional, Prayer, Apologetics">
+</div>
+<div class="field">
+<label>Google Drive / PDF Link</label>
+<input type="text" id="ab-link" placeholder="https://drive.google.com/…">
+</div>
+<div class="field full">
+<label>Description</label>
+<textarea id="ab-desc" style="min-height:80px" placeholder="Short description of the book…"></textarea>
+</div>
+<div class="field">
+<label>Cover Image URL <span style="font-weight:300;text-transform:none;letter-spacing:0">(optional)</span></label>
+<input type="text" id="ab-cover" placeholder="https://…image.jpg" oninput="previewCover(this.value)">
+<img id="ab-cover-preview" class="cover-preview" alt="Cover preview">
+</div>
+<div class="field">
+<label>Cover Background Colour <span style="font-weight:300;text-transform:none;letter-spacing:0">(if no image)</span></label>
+<div class="color-row">
+<input type="color" id="ab-color" value="#3B2A1A">
+<span class="color-swatch">Used when no cover image is provided</span>
+</div>
+</div>
+</div>
+<button class="btn-upload" onclick="uploadBook()">Add Book to Library</button>
+<div class="upload-msg" id="ab-msg"></div>
+</div>
+<!-- AUDIO FORM -->
+<div id="atab-audio" class="hidden">
+<div class="admin-form-grid">
+<div class="field">
+<label>Sermon / Teaching Title *</label>
+<input type="text" id="aa-title" placeholder="e.g. The Love of God">
+</div>
+<div class="field">
+<label>Speaker *</label>
+<input type="text" id="aa-speaker" placeholder="e.g. David Pawson">
+</div>
+<div class="field">
+<label>Duration</label>
+<input type="text" id="aa-duration" placeholder="e.g. 45 min">
+</div>
+<div class="field">
+<label>Direct MP3 Link (Archive.org recommended)</label>
+<input type="text" id="aa-src" placeholder="https://archive.org/…/sermon.mp3">
+</div>
+<div class="field">
+<label>Download Link <span style="font-weight:300;text-transform:none;letter-spacing:0">(can be same as above)</span></label>
+<input type="text" id="aa-dl" placeholder="https://…">
+</div>
+<div class="field full">
+<label>Description</label>
+<textarea id="aa-desc" style="min-height:80px" placeholder="Short description…"></textarea>
+</div>
+</div>
+<button class="btn-upload" onclick="uploadAudio()">Add Audio Recording</button>
+<div class="upload-msg" id="aa-msg"></div>
+</div>
+<!-- VIDEO FORM -->
+<div id="atab-video" class="hidden">
+<div class="admin-form-grid">
+<div class="field">
+<label>Video Title *</label>
+<input type="text" id="av-title" placeholder="e.g. Walking by Faith">
+</div>
+<div class="field">
+<label>Speaker *</label>
+<input type="text" id="av-speaker" placeholder="e.g. Pastor John">
+</div>
+<div class="field">
+<label>YouTube Video ID *</label>
+<input type="text" id="av-ytid" placeholder="e.g. dQw4w9WgXcQ">
+<p style="font-size:.72rem;color:var(--ink-faint);margin-top:5px">From youtube.com/watch?v=<strong>THIS_PART</strong></p>
+</div>
+<div class="field">
+<label>Category</label>
+<input type="text" id="av-cat" placeholder="e.g. Sermon, Teaching, Worship">
+</div>
+<div class="field full">
+<label>Description</label>
+<textarea id="av-desc" style="min-height:80px" placeholder="Short description…"></textarea>
+</div>
+</div>
+<button class="btn-upload" onclick="uploadVideo()">Add Video</button>
+<div class="upload-msg" id="av-msg"></div>
+</div>
+</div>
+<!-- BOOKS -->
+<div class="section-wrap" id="sec-books">
+<div class="sec-head">
+<h2>Christian Books</h2>
+<span class="count" id="books-count"></span>
+<span class="rule"></span>
+</div>
+<div class="book-grid" id="books-grid"></div>
+</div>
+<!-- AUDIO -->
+<div class="section-wrap hidden" id="sec-audio">
+<div class="sec-head">
+<h2>Audio Teachings</h2>
+<span class="count" id="audio-count"></span>
+<span class="rule"></span>
+</div>
+<div class="audio-grid" id="audio-grid"></div>
+</div>
+<!-- VIDEO -->
+<div class="section-wrap hidden" id="sec-video">
+<div class="sec-head">
+<h2>Video Teachings</h2>
+<span class="count" id="video-count"></span>
+<span class="rule"></span>
+</div>
+<div class="video-grid" id="video-grid"></div>
+</div>
+<!-- DEVOTIONS -->
+<div class="section-wrap hidden" id="sec-devotions">
+<div class="sec-head">
+<h2>Daily Devotions</h2>
+<span class="count" id="devotions-count"></span>
+<span class="rule"></span>
+</div>
+<!-- Featured today -->
+<div class="devo-featured" id="devo-today"></div>
+<!-- Archive grid -->
+<div class="devo-grid" id="devo-grid"></div>
+</div>
+<!-- READING PLAN -->
+<div class="section-wrap hidden" id="sec-plan">
+<div class="sec-head">
+<h2>Reading Plans</h2>
+<span class="count">3 plans</span>
+<span class="rule"></span>
+</div>
+<div class="plan-grid" id="plan-grid"></div>
+</div>
+<!-- TESTIMONIES -->
+<div class="section-wrap hidden" id="sec-testimonies">
+<div class="sec-head">
+<h2>Testimonies</h2>
+<span class="count" id="testi-count"></span>
+<span class="rule"></span>
+</div>
+<div class="testi-compose">
+<h3>Share Your Testimony</h3>
+<p class="sub">What has God done in your life? Your story could be the encouragement someone else needs today.</p>
+<div class="field-row">
+<div class="field"><label>Your Name</label><input type="text" id="t-name" placeholder="e.g. Blessings Mwale"></div>
+<div class="field"><label>Category</label>
+<select id="t-cat">
+<option value="Healing">Healing</option>
+<option value="Provision">Provision</option>
+<option value="Salvation">Salvation</option>
+<option value="Deliverance">Deliverance</option>
+<option value="Restoration">Restoration</option>
+<option value="Faith">Faith</option>
+<option value="Other">Other</option>
+</select>
+</div>
+</div>
+<div class="field"><label>Title of Your Testimony</label><input type="text" id="t-title" placeholder="e.g. How God healed my mother"></div>
+<div class="field"><label>Your Testimony</label><textarea id="t-body" placeholder="Share what God has done…" style="min-height:120px"></textarea></div>
+<button class="btn-submit" id="t-btn" onclick="submitTestimony()">Share Testimony</button>
+</div>
+<div class="testi-grid" id="testi-grid"></div>
+</div>
+<!-- BLOG -->
+<div class="section-wrap hidden" id="sec-blog">
+<div class="sec-head">
+<h2>Community Blog</h2>
+<span class="count" id="blog-count"></span>
+<span class="rule"></span>
+</div>
+<div class="blog-layout">
+<div>
+<div class="compose-box">
+<h3>Share a Message</h3>
+<p class="compose-sub">Write what God has placed on your heart — encourage, teach, or testify.</p>
+<div class="field-row">
+<div class="field"><label>Your Name</label><input type="text" id="post-name" placeholder="e.g. Sister Grace"></div>
+<div class="field"><label>Scripture <span style="font-weight:300;text-transform:none;letter-spacing:0">(optional)</span></label><input type="text" id="post-scripture" placeholder="e.g. Romans 8:28"></div>
+</div>
+<div class="field"><label>Message Title</label><input type="text" id="post-title" placeholder="Give your message a title…"></div>
+<div class="field"><label>Your Message</label><textarea id="post-body" placeholder="Write here…"></textarea></div>
+<button class="btn-submit" id="post-btn" onclick="submitPost()">Post Message</button>
+</div>
+<div id="blog-posts"><div class="loading-posts">Loading messages…</div></div>
+</div>
+<aside class="blog-sidebar">
+<div class="sidebar-box">
+<div class="sidebar-box-head">Verse of the Day</div>
+<div class="sidebar-box-body">
+<div class="sidebar-verse">"I can do all things through Christ who strengthens me."</div>
+<div class="sidebar-ref">Philippians 4:13</div>
+</div>
+</div>
+<div class="sidebar-box">
+<div class="sidebar-box-head">Resource Summary</div>
+<div class="sidebar-box-body">
+<div class="sidebar-stat"><span class="label">Books</span><span class="val" id="stat-books">—</span></div>
+<div class="sidebar-stat"><span class="label">Audio teachings</span><span class="val" id="stat-audio">—</span></div>
+<div class="sidebar-stat"><span class="label">Videos</span><span class="val" id="stat-video">—</span></div>
+<div class="sidebar-stat"><span class="label">Community posts</span><span class="val" id="stat-posts">—</span></div>
+</div>
+</div>
+<div class="sidebar-box">
+<div class="sidebar-box-head">About Gospel Resources</div>
+<div class="sidebar-box-body">
+<p style="font-size:.83rem;color:#555;line-height:1.7;font-style:italic">A free platform for believers in Zambia and beyond — gathering books, audio, video teachings, and a space for the community to share what God is doing.</p>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- BOOK PREVIEW MODAL -->
+<div id="preview-modal" class="modal-overlay hidden" onclick="closePreview(event)">
+<div class="modal-box" id="modal-box">
+<div class="modal-cover" id="modal-cover"></div>
+<div class="modal-body">
+<button class="modal-close" onclick="closePreviewBtn()">✕</button>
+<div class="modal-genre" id="modal-genre"></div>
+<div class="modal-title" id="modal-title"></div>
+<div class="modal-author" id="modal-author"></div>
+<div class="modal-desc" id="modal-desc"></div>
+<div class="modal-actions" id="modal-actions"></div>
+</div>
+</div>
+</div>
+<!-- ADMIN LOGIN MODAL -->
+<div id="login-modal" class="login-overlay hidden">
+<div class="login-box">
+<div class="login-head">
+<h2>Admin Login</h2>
+<p>Gospel Resources</p>
+</div>
+<div class="login-body">
+<div class="login-field"><label>Username</label><input type="text" id="login-user" placeholder="Username" autocomplete="username"></div>
+<div class="login-field"><label>Password</label><input type="password" id="login-pass" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+<div class="login-error" id="login-error">Incorrect username or password.</div>
+<button class="btn-login" onclick="doLogin()">Sign In</button>
+<button class="btn-cancel-login" onclick="closeLogin()">Cancel</button>
+</div>
+</div>
+</div>
+<!-- DOWNLOAD BAR (appears when there are unsaved changes) -->
+<div id="download-bar" class="download-bar hidden">
+<p>⚠ <strong>You have unpublished changes.</strong> Download the updated file and upload it to GitHub Pages to publish.</p>
+<div class="download-bar-btns">
+<button class="btn-dl-file" onclick="downloadUpdatedFile()">⬇ Download Updated File</button>
+<button class="btn-dl-dismiss" onclick="document.getElementById('download-bar').classList.add('hidden')">Dismiss</button>
+</div>
+</div>
+<div class="upload-msg" id="dl-done"></div>
+<footer>
+<div class="footer-inner">
+<div class="footer-brand">
+<div class="brand-name">Gospel Resources</div>
+<p>A free library of Christian books, audio sermons, video teachings, daily devotions, reading plans, testimonies, and a community blog — built for believers in Zambia and across Africa.</p>
+</div>
+<div class="footer-col">
+<h4>For Admins</h4>
+<p>Click the Admin button in the nav bar to log in and upload books, audio, and videos directly — no code editing required.</p>
+</div>
+<div class="footer-col">
+<h4>A Word</h4>
+<p style="font-style:italic;font-family:'Cormorant Garamond',serif;font-size:.95rem">"The entrance of Your words gives light; it gives understanding to the simple."<br><br>— Psalm 119:130</p>
+</div>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.06);padding:28px 40px;max-width:1100px;margin:0 auto">
+<p style="font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:10px">Acknowledgement</p>
+<p style="font-size:.83rem;color:rgba(255,255,255,.38);line-height:1.7">This platform was designed and built by <span style="color:var(--gold-pale);font-weight:500">Graham Potter</span> — a Computer Science student at the University of Zambia — with a heart to make Christian resources freely accessible to believers everywhere. To God be the glory.</p>
+</div>
+<div class="footer-bottom">
+<span>Gospel Resources &nbsp;·&nbsp; Zambia</span>
+<span class="footer-cross">✝</span>
+<span>Built for the Body of Christ</span>
+</div>
+</footer>
+<script src="website.js"></script>
+</body>
+</html>
